@@ -6,7 +6,7 @@
   "cmd.openLis": "Open .lis of Last Simulation",
   "cmd.showOutput": "Show HSPICE Output",
   "cmd.showPaths": "Show Detected Executable Paths",
-  "cfg.hspicePath": "Full path to the Hspice executable (`hspice`). Leave empty to auto-detect (PATH first, then common Synopsys install folders such as `C:\\synopsys\\Hspice_*`).",
+  "cfg.hspicePath": "Full path to the HSPICE executable (`hspice`). Leave empty to auto-detect (PATH first, then common Synopsys install folders such as `C:\\synopsys\\Hspice_*`).",
   "cfg.waveviewPath": "Full path to the WaveView executable (`wv`). Leave empty to auto-detect (PATH first, then common Synopsys install folders).",
   "cfg.hpp": "HSPICE Precision Parallel (HPP): add -hpp to the command line",
   "cfg.multiCpu": "Multi-CPU: add `-mt`; the number of CPUs is set by `#hspiceRunner.multiCpuNumber#`",

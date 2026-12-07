@@ -6,7 +6,7 @@
   "cmd.openLis": "開啟上次模擬的 .lis",
   "cmd.showOutput": "顯示 HSPICE 輸出",
   "cmd.showPaths": "顯示偵測到的執行檔路徑",
-  "cfg.hspicePath": "Hspice 執行檔 (`hspice`) 的完整路徑。留空則自動搜尋（先找 PATH，再找常見的 Synopsys 安裝資料夾，例如 `C:\\synopsys\\Hspice_*`）。",
+  "cfg.hspicePath": "HSPICE 執行檔 (`hspice`) 的完整路徑。留空則自動搜尋（先找 PATH，再找常見的 Synopsys 安裝資料夾，例如 `C:\\synopsys\\Hspice_*`）。",
   "cfg.waveviewPath": "WaveView 執行檔（`wv`）的完整路徑。留空則自動搜尋（先找 PATH，再找常見的 Synopsys 安裝資料夾）。",
   "cfg.hpp": "HSPICE Precision Parallel (HPP)：執行時加上 -hpp",
   "cfg.multiCpu": "Multi-CPU：執行時加上 `-mt`，CPU 數量由 `#hspiceRunner.multiCpuNumber#` 決定",
