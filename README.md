@@ -13,7 +13,7 @@ Run / stop HSPICE and open WaveView directly from VS Code, with simulation statu
 
 - **Editor title buttons** on SPICE netlists (`.sp`, `.cir`, `.spi`, `.net`):
   - ▶ **Run** – saves the file and runs `hspice -i <netlist> -o <name>` in the netlist's folder
-  - ⏹ **Stop** – appears while a simulation is running; terminates hspice (and its worker processes)
+  - ⏹ **Stop** – appears while a simulation is running; terminates hspice (and its working processes)
   - 📈 **WaveView** – finds `.tr#` / `.ac#` / `.sw#` files for the netlist and opens the ones you pick in WaveView
 - **Status bar**: Ready / Running (with elapsed time) / Done / Failed / Stopped, plus error and warning counts from the `.lis` file. Click to stop a running simulation, or to open the `.lis` afterwards.
 - **HSPICE output panel**: live hspice output, followed by every `**error**` / `**warning**` line in the `.lis` with its line number.
