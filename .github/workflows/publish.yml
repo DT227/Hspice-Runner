@@ -1,7 +1,4 @@
-# Publishes to the VS Code Marketplace when a tag like v0.3.0 is pushed.
-# Setup (once): on https://marketplace.visualstudio.com/manage, open publisher DT227
-# and add a Trusted Publishing policy for this GitHub repo with workflow file "publish.yml".
-# Optional: add a repo secret OVSX_PAT to also publish to Open VSX.
+# Publishes to the VS Code Marketplace and creates a GitHub Release when a tag like v0.3.1 is pushed.
 
 name: Publish extension
 
@@ -12,14 +9,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  id-token: write
+  contents: write   # needed to create GitHub Releases
+  id-token: write   # needed for Marketplace Trusted Publishing (OIDC)
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     env:
       OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,20 +25,53 @@ jobs:
         with:
           node-version: 22
 
+      - name: Read version
+        id: ver
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "vsix=hspice-runner-$VERSION.vsix" >> "$GITHUB_OUTPUT"
+          echo "package.json version: $VERSION"
+
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          if [ "${GITHUB_REF_NAME#v}" != "${{ steps.ver.outputs.version }}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ${{ steps.ver.outputs.version }}"
+            exit 1
+          fi
+
       - name: Show vsce version
         run: npx --yes @vscode/vsce@next --version
 
       - name: Package
-        run: npx --yes @vscode/vsce@next package --no-dependencies -o hspice-runner.vsix
+        run: npx --yes @vscode/vsce@next package --no-dependencies -o "${{ steps.ver.outputs.vsix }}"
 
       - name: Publish to VS Code Marketplace (OIDC, no token)
-        run: npx --yes @vscode/vsce@next publish --oidc --no-dependencies --packagePath hspice-runner.vsix
+        run: npx --yes @vscode/vsce@next publish --oidc --no-dependencies --packagePath "${{ steps.ver.outputs.vsix }}"
 
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
-        run: npx --yes ovsx publish hspice-runner.vsix -p "$OVSX_PAT"
+        run: npx --yes ovsx publish "${{ steps.ver.outputs.vsix }}" -p "$OVSX_PAT"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          # Take the "## <version>" section of CHANGELOG.md as release notes
+          awk -v v="$VERSION" '
+            $0 ~ "^## " { if (found) exit; if ($2 == v) { found=1; next } }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "Release $VERSION" > release-notes.md
+          fi
+          printf '\n---\nInstall from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=DT227.hspice-runner), or download the `.vsix` below and use **Extensions: Install from VSIX...**\n' >> release-notes.md
+          gh release create "$GITHUB_REF_NAME" "${{ steps.ver.outputs.vsix }}" \
+            --title "HSPICE Runner $VERSION" \
+            --notes-file release-notes.md
 
       - uses: actions/upload-artifact@v4
         with:
           name: vsix
-          path: hspice-runner.vsix
+          path: ${{ steps.ver.outputs.vsix }}
