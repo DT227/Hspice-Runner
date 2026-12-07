@@ -5,9 +5,7 @@ Run / stop HSPICE and open WaveView directly from VS Code, with simulation statu
 在 VS Code 直接執行／停止 HSPICE、開啟 WaveView，並在狀態列顯示模擬狀態。（[繁體中文說明](#繁體中文)）
 
 
-<p align="center" width="100%">
-<video src="https://github.com/user-attachments/assets/95499d63-778a-455a-9d37-039bc0245a1b" controls></video>
-</p>
+![Demo](https://raw.githubusercontent.com/DT227/hspice-runner/main/images/demo.gif)
 
 > **Note:** This extension does **not** include HSPICE or WaveView. You need your own licensed installation of Synopsys HSPICE (and optionally Custom WaveView).
 

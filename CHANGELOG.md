@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- Add demo GIF to README.
+
 ## 0.3.0
 
 - First Marketplace release.
