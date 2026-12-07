@@ -25,13 +25,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+
+      - name: Show vsce version
+        run: npx --yes @vscode/vsce@next --version
 
       - name: Package
-        run: npx --yes @vscode/vsce package --no-dependencies -o hspice-runner.vsix
+        run: npx --yes @vscode/vsce@next package --no-dependencies -o hspice-runner.vsix
 
       - name: Publish to VS Code Marketplace (OIDC, no token)
-        run: npx --yes @vscode/vsce publish --oidc --no-dependencies --packagePath hspice-runner.vsix
+        run: npx --yes @vscode/vsce@next publish --oidc --no-dependencies --packagePath hspice-runner.vsix
 
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
