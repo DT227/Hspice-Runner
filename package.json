@@ -3,7 +3,7 @@
   "displayName": "HSPICE Runner",
   "description": "%description%",
   "publisher": "DT227",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "icon": "icon.png",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/DT227/Hspice-Runner.git" },

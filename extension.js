@@ -32,6 +32,7 @@ const MSG = {
   endBanner: ['===== Exit code {0}, elapsed {1} =====', '===== 結束代碼 {0}，耗時 {1} ====='],
   lisSummary: ['.lis: {0} error / {1} warning', '.lis：{0} error / {1} warning'],
   lisNotFound: ['.lis file not found.', '找不到 .lis 檔。'],
+  lisOpenFail: ['Cannot open {0}: {1}', '無法開啟 {0}：{1}'],
   simFailed: ['HSPICE simulation failed: {0}', 'HSPICE 模擬失敗：{0}'],
   openLis: ['Open .lis', '開啟 .lis'],
   showOutput: ['Show Output', '查看輸出'],
@@ -357,10 +358,43 @@ function stopSimulation() {
   }
 }
 
-function openLis() {
+async function openLis() {
   const f = lisPath();
-  if (f && isFile(f)) vscode.window.showTextDocument(vscode.Uri.file(f));
-  else vscode.window.showInformationMessage(t('lisNotFound'));
+  output.appendLine(`[open .lis] ${f || '(no previous simulation)'}`);
+  if (!f || !isFile(f)) {
+    vscode.window.showInformationMessage(t('lisNotFound') + (f ? ` (${f})` : ''));
+    return;
+  }
+  const uri = vscode.Uri.file(f);
+
+  // 超過 50 MB 的檔案無法透過外掛 API 開啟，直接交給 VS Code 內建的開檔方式
+  const LARGE = 50 * 1024 * 1024;
+  let size = 0;
+  try { size = fs.statSync(f).size; } catch { /* ignore */ }
+  if (size >= LARGE) {
+    output.appendLine(`[open .lis] large file (${(size / 1048576).toFixed(1)} MB), opening with VS Code`);
+    try {
+      await vscode.commands.executeCommand('vscode.open', uri);
+    } catch (err) {
+      output.appendLine(`[open .lis] vscode.open failed: ${err && err.message}`);
+      vscode.window.showErrorMessage(t('lisOpenFail', f, err && err.message));
+    }
+    return;
+  }
+
+  try {
+    const doc = await vscode.workspace.openTextDocument(uri);
+    await vscode.window.showTextDocument(doc, { preview: false, viewColumn: vscode.ViewColumn.Active });
+  } catch (err) {
+    output.appendLine(`[open .lis] openTextDocument failed: ${err && err.message}`);
+    try {
+      // 後備方式：交給 VS Code 用預設的編輯器開啟（例如被判定為二進位或過大的檔案）
+      await vscode.commands.executeCommand('vscode.open', uri);
+    } catch (err2) {
+      output.appendLine(`[open .lis] vscode.open failed: ${err2 && err2.message}`);
+      vscode.window.showErrorMessage(t('lisOpenFail', f, (err2 && err2.message) || (err && err.message)));
+    }
+  }
 }
 
 async function openWave() {

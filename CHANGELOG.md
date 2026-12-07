@@ -1,6 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- Fix: clicking the status bar did nothing when the `.lis` file was larger than 50 MB.
+- Show an error message if the `.lis` file cannot be opened.
+
 ## 0.3.1
+
 - Add demo GIF to README.
 
 ## 0.3.0
