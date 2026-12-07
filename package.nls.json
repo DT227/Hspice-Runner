@@ -1,0 +1,17 @@
+{
+  "description": "Run / stop HSPICE and open WaveView directly from VS Code, with simulation status in the status bar",
+  "cmd.run": "Run HSPICE Simulation",
+  "cmd.stop": "Stop HSPICE Simulation",
+  "cmd.wave": "Open Waveform in WaveView",
+  "cmd.openLis": "Open .lis of Last Simulation",
+  "cmd.showOutput": "Show HSPICE Output",
+  "cmd.showPaths": "Show Detected Executable Paths",
+  "cfg.hspicePath": "Full path to the Hspice executable (`hspice`). Leave empty to auto-detect (PATH first, then common Synopsys install folders such as `C:\\synopsys\\Hspice_*`).",
+  "cfg.waveviewPath": "Full path to the WaveView executable (`wv`). Leave empty to auto-detect (PATH first, then common Synopsys install folders).",
+  "cfg.hpp": "HSPICE Precision Parallel (HPP): add -hpp to the command line",
+  "cfg.multiCpu": "Multi-CPU: add `-mt`; the number of CPUs is set by `#hspiceRunner.multiCpuNumber#`",
+  "cfg.multiCpuNumber": "Multi-CPU Number: CPU count passed to `-mt` (only used when `#hspiceRunner.multiCpu#` is checked)",
+  "cfg.extraArgs": "Other extra arguments passed to hspice (use the HPP / Multi-CPU settings above for -hpp and -mt)",
+  "cfg.env": "Extra environment variables for hspice and WaveView, e.g. `{\"SNPSLMD_LICENSE_FILE\": \"27000@licserver\"}`",
+  "cfg.revealOutput": "Show the HSPICE output panel when a simulation starts"
+}

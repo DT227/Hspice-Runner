@@ -1,0 +1,43 @@
+# Publishes to the VS Code Marketplace when a tag like v0.3.0 is pushed.
+# Setup (once): on https://marketplace.visualstudio.com/manage, open publisher DT227
+# and add a Trusted Publishing policy for this GitHub repo with workflow file "publish.yml".
+# Optional: add a repo secret OVSX_PAT to also publish to Open VSX.
+
+name: Publish extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Package
+        run: npx --yes @vscode/vsce package --no-dependencies -o hspice-runner.vsix
+
+      - name: Publish to VS Code Marketplace (OIDC, no token)
+        run: npx --yes @vscode/vsce publish --oidc --no-dependencies --packagePath hspice-runner.vsix
+
+      - name: Publish to Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx publish hspice-runner.vsix -p "$OVSX_PAT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: hspice-runner.vsix

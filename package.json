@@ -1,0 +1,169 @@
+{
+  "name": "hspice-runner",
+  "displayName": "HSPICE Runner",
+  "description": "%description%",
+  "publisher": "DT227",
+  "version": "0.3.0",
+  "icon": "icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "hspice",
+    "spice",
+    "netlist",
+    "waveview",
+    "analog",
+    "circuit simulation",
+    "eda",
+    "ic design"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:hspiceRunner.run",
+    "onCommand:hspiceRunner.stop",
+    "onCommand:hspiceRunner.wave",
+    "onCommand:hspiceRunner.openLis",
+    "onCommand:hspiceRunner.showOutput",
+    "onCommand:hspiceRunner.showPaths"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hspiceRunner.run",
+        "title": "%cmd.run%",
+        "category": "HSPICE",
+        "icon": "$(play)"
+      },
+      {
+        "command": "hspiceRunner.stop",
+        "title": "%cmd.stop%",
+        "category": "HSPICE",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "hspiceRunner.wave",
+        "title": "%cmd.wave%",
+        "category": "HSPICE",
+        "icon": "$(graph-line)"
+      },
+      {
+        "command": "hspiceRunner.openLis",
+        "title": "%cmd.openLis%",
+        "category": "HSPICE"
+      },
+      {
+        "command": "hspiceRunner.showOutput",
+        "title": "%cmd.showOutput%",
+        "category": "HSPICE"
+      },
+      {
+        "command": "hspiceRunner.showPaths",
+        "title": "%cmd.showPaths%",
+        "category": "HSPICE"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "hspiceRunner.run",
+          "when": "!hspiceRunner.running && (resourceLangId == spice || resourceExtname =~ /^\\.(sp|cir|spi|net)$/i)",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hspiceRunner.stop",
+          "when": "hspiceRunner.running && (resourceLangId == spice || resourceExtname =~ /^\\.(sp|cir|spi|net)$/i)",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hspiceRunner.wave",
+          "when": "resourceLangId == spice || resourceExtname =~ /^\\.(sp|cir|spi|net)$/i",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "hspiceRunner.run",
+        "key": "ctrl+alt+r",
+        "when": "editorTextFocus && !hspiceRunner.running && (resourceLangId == spice || resourceExtname =~ /^\\.(sp|cir|spi|net)$/i)"
+      },
+      {
+        "command": "hspiceRunner.stop",
+        "key": "ctrl+alt+r",
+        "when": "hspiceRunner.running"
+      },
+      {
+        "command": "hspiceRunner.wave",
+        "key": "ctrl+alt+w",
+        "when": "resourceLangId == spice || resourceExtname =~ /^\\.(sp|cir|spi|net)$/i"
+      }
+    ],
+    "configuration": {
+      "title": "HSPICE Runner",
+      "properties": {
+        "hspiceRunner.hspicePath": {
+          "type": "string",
+          "default": "",
+          "order": 1,
+          "markdownDescription": "%cfg.hspicePath%"
+        },
+        "hspiceRunner.waveviewPath": {
+          "type": "string",
+          "default": "",
+          "order": 2,
+          "markdownDescription": "%cfg.waveviewPath%"
+        },
+        "hspiceRunner.hpp": {
+          "type": "boolean",
+          "default": false,
+          "order": 3,
+          "description": "%cfg.hpp%"
+        },
+        "hspiceRunner.multiCpu": {
+          "type": "boolean",
+          "default": false,
+          "order": 4,
+          "markdownDescription": "%cfg.multiCpu%"
+        },
+        "hspiceRunner.multiCpuNumber": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 64,
+          "order": 5,
+          "markdownDescription": "%cfg.multiCpuNumber%"
+        },
+        "hspiceRunner.extraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "order": 6,
+          "description": "%cfg.extraArgs%"
+        },
+        "hspiceRunner.env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "order": 7,
+          "markdownDescription": "%cfg.env%"
+        },
+        "hspiceRunner.revealOutput": {
+          "type": "boolean",
+          "default": true,
+          "order": 8,
+          "description": "%cfg.revealOutput%"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "在 VS Code 直接執行／停止 HSPICE、開啟 WaveView，並在狀態列顯示模擬狀態",
+  "cmd.run": "執行 HSPICE 模擬",
+  "cmd.stop": "停止 HSPICE 模擬",
+  "cmd.wave": "在 WaveView 開啟波形",
+  "cmd.openLis": "開啟上次模擬的 .lis",
+  "cmd.showOutput": "顯示 HSPICE 輸出",
+  "cmd.showPaths": "顯示偵測到的執行檔路徑",
+  "cfg.hspicePath": "Hspice 執行檔 (`hspice`) 的完整路徑。留空則自動搜尋（先找 PATH，再找常見的 Synopsys 安裝資料夾，例如 `C:\\synopsys\\Hspice_*`）。",
+  "cfg.waveviewPath": "WaveView 執行檔（`wv`）的完整路徑。留空則自動搜尋（先找 PATH，再找常見的 Synopsys 安裝資料夾）。",
+  "cfg.hpp": "HSPICE Precision Parallel (HPP)：執行時加上 -hpp",
+  "cfg.multiCpu": "Multi-CPU：執行時加上 `-mt`，CPU 數量由 `#hspiceRunner.multiCpuNumber#` 決定",
+  "cfg.multiCpuNumber": "Multi-CPU Number：`-mt` 使用的 CPU 數量（需勾選 `#hspiceRunner.multiCpu#` 才會生效）",
+  "cfg.extraArgs": "其他額外傳給 hspice 的參數（HPP 與 -mt 請用上方的勾選設定）",
+  "cfg.env": "執行 hspice / WaveView 時額外設定的環境變數，例如 `{\"SNPSLMD_LICENSE_FILE\": \"27000@licserver\"}`",
+  "cfg.revealOutput": "開始模擬時自動顯示 HSPICE 輸出面板"
+}
